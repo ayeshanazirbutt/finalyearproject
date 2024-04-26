@@ -1,0 +1,217 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.q{
+    width: 480px;
+    height: 90px;
+    margin-top: 10px;
+   padding-right: 300px;
+}
+
+.navbar {
+    background-color: #DDE6ED;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.left h1 {
+    font-size: 2.5rem;
+    cursor: pointer;
+    text-align: center;
+}
+ .right {
+    color: #27374D;
+
+    
+    padding-right: 130px;
+ }
+
+
+
+
+.container {
+    text-align: center;
+    color: #DDE6ED;
+    width: 100%;
+    padding: 2rem 0;
+    background-color: #27374D;
+background-size: contain;
+display: grid;
+align-content: center;
+}
+
+.container h2 {
+margin-bottom: 20px;
+}
+
+.form-wrapper {
+margin: 0 auto;
+width: 60%;
+overflow: hidden;
+background: transparent;
+border: 4px solid #526D82;
+border-radius: 10px;
+box-shadow: 0px 0px 10px rgba(243, 237, 237, 0.182);
+padding: 10px;
+}
+
+.form-group {
+display: flex;
+padding: 5px;
+text-align: left;
+margin: 4px 0;
+}
+
+.form-group label {
+font-weight: 400;
+}
+
+.form-group input,
+option {
+font-weight: 200;
+}
+
+.form-group input {
+background-color: transparent;
+border-radius: 5px;
+margin-left: 10px;
+color: #fff;
+width: 400px;
+padding: 5px;
+border: 1px solid rgba(255, 255, 255, 0.803);
+outline: navajowhite;
+}
+
+.form-group input[type="radio"] {
+width: 15px;
+margin-right: 10px;
+}
+
+.form-group label[for="name"],
+.form-group label[for="email"] {
+width: 50px;
+margin-right: 10px;
+}
+
+.box input {
+width: auto;
+}
+
+#hear {
+margin-right: 10px;
+}
+
+.form-group select {
+outline: none;
+border: 1px solid #fff;
+cursor: pointer;
+border-radius: 20px;
+border-radius: 5px;
+cursor: pointer;
+
+padding: 5px;
+background-color: transparent;
+color: #fff;
+}
+
+.form-group select option {
+background-color: whitesmoke;
+color: #000;
+}
+
+.flex {
+display: flex;
+flex-direction: column;
+}
+
+textarea {
+width: 90%;
+resize: none;
+background: transparent;
+border-radius: 9px;
+color: #fff;
+padding: 10px;
+}
+
+button {
+width: 60%;
+padding: 6px;
+border-radius: 7px;
+border: none;
+outline: none;
+background-color: transparent;
+border: 1px solid #fff;
+transition: all 0.2s;
+color: #fff;
+cursor: pointer;
+background-color: #526D82;
+
+}
+
+button:hover {
+background-color: #27374D;
+border-color: #DDE6ED;
+}
+
+@media screen and (max-width: 839px) {
+.container {
+    padding: 1rem;
+}
+
+.form-wrapper {
+    width: 100%;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+    width: 80%;
+}
+
+.form-group {
+    flex-direction: column;
+}
+
+.form-group select {
+    width: 40%;
+    border-radius: 5px;
+    cursor: pointer;
+
+    padding: 5px;
+    background-color: transparent;
+    color: #fff;
+}
+
+.form-group select option {
+    width: 40%;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+    border: none;
+    padding: 5px;
+    background-color: #e65b00;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.gender {
+    display: flex;
+}
+}
+
+
+
+
+
+
+
+
+
+

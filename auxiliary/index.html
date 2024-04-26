@@ -1,0 +1,194 @@
+<html>
+  <head>
+    <title>Skin Cancer Detector</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="css/app.css" />
+    <link rel="stylesheet" href="css/w3.css" />
+    <link rel="stylesheet" href="css/woza.css" />
+
+
+    <link rel="stylesheet" href="pangy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+
+
+    <script type="text/javascript" src="js/target_classes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-2.1.1.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js"></script>
+    <script type="text/javascript" src="js/mobile-net.js"></script>
+  </head>
+  <body>
+
+
+
+
+    <nav class="navbar" >
+      <div class="left">
+          <img class="q" src="2-removebg-preview.png">
+      </div>
+      
+     <h1 class="right"><center>Skin Health AI: Early Detection of Melanoma Skin Cancer</center></h1>
+   
+  
+  </nav>
+     <div class="container">
+      <h2>Patient's Skin Health Questionnaire</h2>
+    <p>Please answer the following questions before capturing images of your skin patches.</p><br>
+  <div class="form-wrapper">`
+    <form method="POST" action="process_form.php">
+              <div class="form-group">
+                  <label for="name"> Name: </label>
+                  <input type="text" name="name" id="name" placeholder="Enter your name">
+              </div>
+            
+              <div class="form-group gender">
+                  Gender:
+                  <div class="genderDiv">
+                      <input type="radio" name="gender" id="male"><label for="gender"> Male </label>
+                      <input type="radio" name="gender" id="female"><label for="gender"> Female </label>
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label for="hear" id="hear"> Age: </label>
+                 
+              <select id="age" name="age" required>
+                <option class="transparent" value="under18">Under 18</option>
+                <option  class="transparent"  value="18-24">18-24</option>
+                <option class="transparent"   value="25-34">25-34</option>
+                <option class="transparent"  value="35-44">35-44</option>
+                <option class="transparent"   value="45-54">45-54</option>
+                <option class="transparent"  value="55-64">55-64</option>
+                <option  class="transparent"  value="65above">65 or above</option>
+              </select>
+</div>
+            <div class="form-group flex">
+  <!-- Skin Condition Information -->
+<label for="skinCondition">How would you describe your skin condition?</label>
+<select class="recommendation" name="skinCondition" required>
+ <option value="normal">Normal</option>
+ <option value="dry">Dry</option>
+ <option value="oily">Oily</option>
+ <option value="combination">Combination</option>
+ <option value="sensitive">Sensitive</option>
+</select>
+              </div>
+
+
+              <!-- Image Capture Information -->
+              <div class="form-group">
+<label for="imageCapture">Do you have any existing images of your melanoma skin patches?</label>
+<div class="box">
+<input type="radio" id="imageCaptureYes" name="imageCapture" value="yes" required>
+<label for="imageCaptureYes">Yes</label>
+<input type="radio" id="imageCaptureNo" name="imageCapture" value="no" required>
+<label for="imageCaptureNo">No</label>
+</div>
+</div>
+<!-- Consent -->
+<div class="form-group">
+<label>Do you consent to share your melanoma images for research purposes?</label>
+<div class="box">
+<input type="radio" id="consentYes" name="consent" value="yes" required>
+<label for="consentYes">Yes</label>
+<input type="radio" id="consentNo" name="consent" value="no" required>
+<label for="consentNo">No</label>
+</div></div>
+<div class="form-group flex">
+                  <label for="suggestions"> Additional Comments (if any): </label>
+                  <textarea name="suggestions" id="suggestions" cols="30" rows="10"></textarea>
+              </div>
+              <button type="submit"> Submit </button>
+          </form>
+      </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+   
+
+    <div class="container">
+      <div class="mobilenet-demo-container">
+        <h1>Skin Cancer Detector</h1>
+        <div class="demo-wrapper">
+          <div>
+            <button id="load-button" class="input-button" onclick="loadModel()">
+              Load Model
+            </button>
+            <button
+              id="demo-image-button"
+              class="input-button"
+              onclick="loadDemoImage()"
+            >
+              Demo Image
+            </button>
+            <label for="select-file-image" class="input-button">
+              Upload Image
+            </label>
+            <input
+              id="select-file-image"
+              type="file"
+              onchange="loadFile(event)"
+              style="display: none"
+            />
+            <div
+              id="progress-box"
+              style="display: none; width: 100% !important"
+            >
+              <img src="assets/loading.gif" id="demo-load" width="100px" />
+              <p style="color: white">Loading mobilenet model..</p>
+            </div>
+          </div>
+          <div>
+            <button
+              id="predict-button"
+              class="input-button predict-button"
+              onclick="predButton()"
+            >
+              Predict
+            </button>
+          </div>
+        </div>
+        <div class="demo-output">
+          <div class="out-box" id="select-file-box" style="display: none">
+            <img id="test-image" height="300px" width="450px" margin="2px" />
+          </div>
+          <div class="out-box" id="predict-box" style="display: none">
+            <p id="prediction"></p>
+            <br />
+            <p>
+              <b
+                style="
+                  color: #c2c2c2 !important;
+                  font-style: italic;
+                  font-weight: 100;
+                  font-size: 18px;
+                "
+                >Top-3 Predictions</b
+              >
+            </p>
+            <ul id="predict-list"></ul>
+          </div>
+        </div>
+        <div class="chart">
+          <canvas id="chart-box" style="display: none" height="120px"></canvas>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
